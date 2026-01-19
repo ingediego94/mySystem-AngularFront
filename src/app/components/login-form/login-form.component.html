@@ -1,0 +1,52 @@
+<div class="page-container">
+  <form class="general-form" (ngSubmit)="handleSubmit()" #loginForm="ngForm">
+
+    <h2 class="form-title">Login Form</h2>
+
+    @if (message()) {
+      <p [style.color]="isError() ? 'red' : 'green'" style="margin-bottom: 10px;">
+        {{ message() }}
+      </p>
+    }
+
+    <div class="boxes">
+      <label class="form-labels" for="user_email-login">Email</label>
+      <input 
+        id="user_email-login" 
+        name="email"
+        [(ngModel)]="formData.email" 
+        type="email" 
+        placeholder="Your email" 
+        required 
+        [disabled]="loader.isLoading()"
+      >
+    </div>
+
+    <div class="boxes">
+      <label class="form-labels" for="user_password-login">Password</label>
+      <input 
+        id="user_password-login" 
+        name="password"
+        [(ngModel)]="formData.password" 
+        type="password" 
+        placeholder="Your password" 
+        required 
+        [disabled]="loader.isLoading()"
+      >
+    </div>
+
+    <p class="login-prompt">
+      Don't you have an account yet? 
+      <a routerLink="/register">Register</a>
+    </p>
+
+    <button class="submit-btn" type="submit" [disabled]="loader.isLoading() || !loginForm.valid">
+      @if (loader.isLoading()) {
+        <span class="spinner"></span>
+      } @else {
+        <span>Login</span>
+      }
+    </button>
+
+  </form>
+</div>
